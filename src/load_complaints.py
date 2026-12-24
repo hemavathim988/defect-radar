@@ -6,7 +6,8 @@ from sqlalchemy import create_engine
 
 load_dotenv()
 engine = create_engine(os.environ["DB_URL"])
-path = "data/COMPLAINTS_RECEIVED_2025-2026.txt"
+paths = [f"data/COMPLAINTS_RECEIVED_{years}.txt"
+         for years in ("2015-2019", "2020-2024", "2025-2026")]
 
 # Field names, in the order given in NHTSA's CMPL.txt
 cols = """cmplid odino mfr_name maketxt modeltxt yeartxt crash faildate fire
@@ -18,19 +19,30 @@ dealer_name dealer_tel dealer_city dealer_state dealer_zip prod_type
 repaired_yn medical_attn vehicles_towed_yn state_of_incident
 vehicle_operator""".split()
 
-total = 0
-chunks = pd.read_csv(path, sep="\t", header=None, names=cols, dtype=str,
-                     encoding="latin-1", quoting=csv.QUOTE_NONE,
-                     keep_default_na=False, na_values=[""],
-                     chunksize=20_000)
+# Check all files before replacing anything
+line_counts = {}
+for path in paths:
+    lines = bad = 0
+    with open(path, "rb") as f:
+        for line in f:
+            lines += 1
+            bad += line.count(b"\t") != len(cols) - 1
+    line_counts[path] = lines
+    print(f"{path}: {lines:,} lines, {bad:,} badly formed")
+    if bad:
+        raise SystemExit("Stopped: nothing was changed.")
 
-for i, chunk in enumerate(chunks):
-    chunk.to_sql("complaints", engine, schema="raw", index=False,
-                 if_exists="replace" if i == 0 else "append")
-    total += len(chunk)
-    print(f"Loaded {total:,} rows")
-
-with open(path, "rb") as f:
-    lines = sum(1 for _ in f)
-
-print(f"Lines in file: {lines:,} | Rows loaded: {total:,}")
+first = True
+for path in paths:
+    total = 0
+    chunks = pd.read_csv(path, sep="\t", header=None, names=cols, dtype=str,
+                         encoding="latin-1", quoting=csv.QUOTE_NONE,
+                         keep_default_na=False, na_values=[""],
+                         chunksize=20_000)
+    for chunk in chunks:
+        chunk.to_sql("complaints", engine, schema="raw", index=False,
+                     if_exists="replace" if first else "append")
+        first = False
+        total += len(chunk)
+        print(f"  {total:,} rows", end="\r")
+    print(f"{path}: {total:,} of {line_counts[path]:,} rows loaded")
