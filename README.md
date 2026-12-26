@@ -7,6 +7,7 @@ Can owner complaints flag a vehicle component before it is recalled?
 | PRR | 7.7% |
 | Complaint count | 3.3% |
 | All candidates | 2.5% |
+
 The model hit 36 of 120 unique vehicle-component groups, with a median
 warning of 7.4 months. On 2016-2019, PRR (2.6%) lost to complaint count (8.9%).
 ## Data and tools
