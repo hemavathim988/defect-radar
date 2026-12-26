@@ -27,3 +27,7 @@ The model trains on alerts before August 2018 and is tested on 2020-2023.
 Install requirements.txt. Create a PostgreSQL database with schemas raw,
 core and mart, set DB_URL in .env, put the NHTSA text files in data/,
 then run: python src/run_all.py
+
+## Dashboard
+
+![Hit rate by method](dashboard/page1.png)
