@@ -1,0 +1,28 @@
+﻿# DefectRadar: Vehicle Safety Early-Warning Analytics
+Can owner complaints flag a vehicle component before it is recalled?
+## Results (2020-2023 test, top 20 alerts per month)
+| Method | Alerts followed by a recall within 18 months |
+|---|---|
+| Logistic regression | 19.7% |
+| PRR | 7.7% |
+| Complaint count | 3.3% |
+| All candidates | 2.5% |
+The model hit 36 of 120 unique vehicle-component groups, with a median
+warning of 7.4 months. On 2016-2019, PRR (2.6%) lost to complaint count (8.9%).
+## Data and tools
+NHTSA complaints (2015-2026) and recalls (2010 onward).
+91.8% of complaint rows match a vehicle with at least one recall.
+PostgreSQL, Python (pandas, scikit-learn), Power BI.
+## Method
+Monthly scores use only complaints from the previous 12 months.
+The model trains on alerts before August 2018 and is tested on 2020-2023.
+## Limitations
+- About 4 in 5 alerts had no matching recall.
+- A match means same vehicle and component group, not a proven same defect.
+- Hybrid models are mapped to base models, which is an assumption.
+- Name mapping and the component list use the full recall file.
+- US data with no sales figures; complaints are unverified.
+## How to run
+Install requirements.txt. Create a PostgreSQL database with schemas raw,
+core and mart, set DB_URL in .env, put the NHTSA text files in data/,
+then run: python src/run_all.py
