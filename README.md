@@ -30,4 +30,4 @@ then run: python src/run_all.py
 
 ## Dashboard
 
-![Hit rate by method](dashboard/page1.png)
+![Hit rate by method](dashboard/dashboard.png)
