@@ -18,8 +18,15 @@ PostgreSQL, Python (pandas, scikit-learn), Power BI.
 Monthly scores use only complaints from the previous 12 months.
 The model trains on alerts before August 2018 and is tested on 2020-2023.
 ## Why was this flagged?
-
 `src/explain.py` shows the top two inputs that raised each alert's score, for the latest month. Results are saved in `docs/alert_reasons.csv`. Vehicle age and component type often appear as top reasons, so the model does not rely on complaints alone. These reasons explain the model's score, not the actual cause of a defect.
+## Which inputs matter?
+| Inputs used | Top-20 result (2020-2023) |
+|---|---|
+| All inputs | 19.7% |
+| Without complaint inputs | 13.8% |
+| Only complaint inputs | 3.8% |
+
+Complaints add useful information, but vehicle age and component type carry much of the model's strength. Run `python src/ablation.py` to repeat this test.
 ## Limitations
 - About 4 in 5 alerts had no matching recall.
 - A match means same vehicle and component group, not a proven same defect.
