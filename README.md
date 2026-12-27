@@ -34,6 +34,8 @@ Complaints add useful information, but vehicle age and component type carry much
 | Gradient boosting | 30.8% | 47 of 122 |
 
 Gradient boosting was added after the logistic regression results were known, using one fixed set of settings. The alert reasons and input test above apply to logistic regression only. Run `python src/boosting.py` to repeat this comparison.
+## Experiment: warning words from complaint text
+I added counts and shares of complaints mentioning fire or smoke, stalling, or brake failure to gradient boosting. The result on 2020-2023 fell from 30.8% (47 of 122 parts) to 25.7% (43 of 128), so the final model does not use them. The matching is simple (for example, "no fire" still counts), and some complaint text may have been updated after filing. Code: `sql/08_text_signals.sql` and `src/text_model.py`.
 ## Limitations
 - About 4 in 5 alerts had no matching recall.
 - A match means same vehicle and component group, not a proven same defect.
