@@ -27,6 +27,13 @@ The model trains on alerts before August 2018 and is tested on 2020-2023.
 | Only complaint inputs | 3.8% |
 
 Complaints add useful information, but vehicle age and component type carry much of the model's strength. Run `python src/ablation.py` to repeat this test.
+## Model comparison (2020-2023)
+| Model | Top-20 alerts followed by a recall | Different vehicle parts right |
+|---|---|---|
+| Logistic regression | 19.7% | 36 of 120 |
+| Gradient boosting | 30.8% | 47 of 122 |
+
+Gradient boosting was added after the logistic regression results were known, using one fixed set of settings. The alert reasons and input test above apply to logistic regression only. Run `python src/boosting.py` to repeat this comparison.
 ## Limitations
 - About 4 in 5 alerts had no matching recall.
 - A match means same vehicle and component group, not a proven same defect.
