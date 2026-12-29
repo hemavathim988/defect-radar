@@ -1,5 +1,8 @@
 ﻿# DefectRadar: Vehicle Safety Early-Warning Analytics
 
+ 
+**Live demo:** https://defect-radar-aegrdvhwdfmpdyslu5qvpp.streamlit.app
+
 Can owner complaints flag a vehicle component before it is recalled?
 
 ## Results (2020-2023 test, top 20 alerts per month)
