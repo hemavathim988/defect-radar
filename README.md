@@ -39,7 +39,7 @@ I added counts and shares of complaints mentioning fire or smoke, stalling, or b
 ## Web app
 A Streamlit app replays the 2020-2023 gradient boosting alerts by month and car brand, and can show which were followed by a recall. It needs the project database set up first. Run it with `streamlit run src/app.py`.
 ## Limitations
-- About 4 in 5 alerts had no matching recall.
+- - Many alerts had no matching recall: about 4 in 5 for logistic regression and 7 in 10 for gradient boosting.
 - A match means same vehicle and component group, not a proven same defect.
 - Hybrid models are mapped to base models, which is an assumption.
 - Name mapping and the component list use the full recall file.
